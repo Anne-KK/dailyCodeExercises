@@ -75,5 +75,117 @@ Sample Output : "0 is even"; "1 is odd"; "2 is even" */
     }
 } */
 
-/* Exercise 6: 
+/* Exercise 6: Write a JavaScript program that computes the average marks of the following students. Then, this average is used to determine the corresponding grade. */
 
+// The marks:
+// let David = 80
+// let Vinoth = 77
+// let Divya = 88
+// let Ishitha = 95
+// let Thomas = 68
+
+// Compute average marks
+// let average = (David + Vinoth + Divya + Ishitha + Thomas) / 5
+
+// let grade;
+
+// if (average < 60) {
+//     grade = "F";
+// } else if (average < 70) {
+//     grade = "D";
+// } else if (average < 80) {
+//     grade = "C";
+// } else if (average < 90) {
+//     grade = "B";
+// } else {
+//     grade = "A";
+// }
+
+// console.log(`Average marks: ${average}`);
+// console.log(`Grade: ${grade}`);
+
+// Solution 2 with array
+// let marks = [80, 77, 88, 95, 68]
+
+// const aver = marks.reduce((acc, curr) => (acc + curr), 0) / marks.length
+
+// let grade;
+
+// if (average < 60) {
+//     grade = "F";
+// } else if (average < 70) {
+//     grade = "D";
+// } else if (average < 80) {
+//     grade = "C";
+// } else if (average < 90) {
+//     grade = "B";
+// } else {
+//     grade = "A";
+// }
+
+// Alternative with switch
+// let grade;
+
+// switch (true) {
+//     case (average < 60):
+//         grade = "F";
+//         break;
+//     case (average >= 60 && average < 70):
+//         grade = "D";
+//         break;
+//     case (average >= 70 && average < 80):
+//         grade = "C";
+//         break;
+//     case (average >= 80 && average < 90):
+//          grade = "B";
+//         break;
+//     case (average >= 90 && average <= 100):
+//         grade = "A";
+//         break;
+//     default:
+//         grade = "Invalid mark";
+// }
+
+// console.log(`Average marks: ${average}`);
+// console.log(`Grade: ${grade}`);
+
+/* Write a JavaScript program that iterates integers from 1 to 100. But for multiples of three print "Fizz" instead of the number and for multiples of five print "Buzz". For numbers multiples of both three and five print "FizzBuzz". */
+
+// numbers: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10...100 -> loop
+// num % 3 === 0 -> 'Fizz'
+// num % 5 === 0 -> 'Buzz'
+// num % 3 === 0 && num % 5=== 0 -> 'FizzBuzz'
+
+function fizzBuzz() {
+    for (let num = 1; num <=100; num++) {
+        if (num % 3 === 0 && num % 5=== 0) {
+            console.log('FizzBuzz')
+        } else if (num % 3 === 0){
+            console.log('Fizz')
+        } else if (num % 5=== 0) {
+            console.log('Buzz')
+        } else {
+            console.log(num)
+        }
+    }
+}
+
+// Another solution (with string concatenation):
+for (let num = 1; num <= 100; num++) {
+  let output = '';
+
+  if (num % 3 === 0) output += 'Fizz';
+  if (num % 5 === 0) output += 'Buzz';
+
+  console.log(output || num);
+}
+
+// Another solution (with the ternary operator)
+for (let num = 1; num <= 100; num++) {
+  console.log(
+    num % 3 === 0 && num % 5 === 0 ? 'FizzBuzz' :
+    num % 3 === 0 ? 'Fizz' :
+    num % 5 === 0 ? 'Buzz' :
+    num
+  );
+}
